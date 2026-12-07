@@ -1,5 +1,6 @@
 """Pixel grids: parse Claude's reply, check it, and render it. Standard library only."""
 import json
+import random
 import re
 import struct
 import zlib
@@ -97,6 +98,28 @@ SCHEMES = {
         ),
     },
 }
+
+
+# How often a random pick lands on each scheme. Only schemes with the real colours of things (a yellow banana, a blue
+# sky, green grass) come up at random; the moody ones are still there when a player asks for them by name.
+SCHEME_WEIGHTS = {"classic": 8, "synthwave": 2, "pastel": 2}
+
+
+def pick_scheme(rng=random):
+    """A random scheme, favouring the colourful ones."""
+    names = list(SCHEME_WEIGHTS)
+    return rng.choices(names, weights=list(SCHEME_WEIGHTS.values()))[0]
+
+
+TITLE_CHARS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 !?.,'&:-")  # what the handheld's pixel font can draw
+
+
+def clean_title(raw, fallback="", limit=28):
+    """A short title in capitals using only characters the handheld can draw; falls back to the subject."""
+    def tidy(text):
+        text = str(text or "").upper().replace("\u2019", "'")
+        return " ".join("".join(c for c in text if c in TITLE_CHARS).split())[:limit].strip()
+    return tidy(raw) or tidy(fallback) or "UNTITLED"
 
 
 def _dilate(cells, radius, width=GRID_W, height=GRID_H):

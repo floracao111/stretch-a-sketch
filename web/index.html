@@ -333,7 +333,7 @@ async function send() {
         const png = await (await fetch("/api/jobs/" + body.id + "/art.png", { headers })).blob();
         art.src = URL.createObjectURL(png);
         overlay.className = "hidden";
-        statusEl.textContent = "It looks like: " + job.subject + ", in the " + job.scheme + " scheme (" + job.seconds + "s). Backspace to draw again.";
+        statusEl.textContent = (job.title ? "\u201c" + job.title + "\u201d. " : "") + "It looks like: " + job.subject + ", in the " + job.scheme + " scheme (" + job.seconds + "s). Backspace to draw again.";
         break;
       }
     }

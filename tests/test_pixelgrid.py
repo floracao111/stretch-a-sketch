@@ -163,3 +163,19 @@ class RenderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+class TitleTests(unittest.TestCase):
+    def test_titles_are_capitals_of_drawable_characters_and_short(self):
+        from pixelgrid import clean_title
+        self.assertEqual(clean_title("Sir Banana the Bold"), "SIR BANANA THE BOLD")
+        self.assertEqual(clean_title("  Night   of the <Heart>! \u2764 "), "NIGHT OF THE HEART!")
+        self.assertEqual(clean_title("It\u2019s a Bush"), "IT'S A BUSH")
+        self.assertEqual(len(clean_title("x" * 80)), 28)
+
+    def test_a_missing_title_falls_back_to_the_subject_then_untitled(self):
+        from pixelgrid import clean_title
+        self.assertEqual(clean_title(None, "bush"), "BUSH")
+        self.assertEqual(clean_title("", ""), "UNTITLED")
+        self.assertEqual(clean_title("\u2764\u2764", "tree"), "TREE")
