@@ -2,10 +2,10 @@
 
 *Draw one line with the joysticks. Claude turns it into 90s pixel art.*
 
-**Stretch a Sketch** is a drawing game for the **TrimUI Brick Pro**, a small retro game handheld. You draw one continuous line with the two sticks, like on an Etch A Sketch. The handheld sends it to my own cloud server, where Claude works out what you drew, colours it in as pixel art and gives it a silly title. About a minute later, the picture shows up on the handheld.
+**Stretch a Sketch** is a drawing game for the **TrimUI Brick Pro**, a small retro game handheld. You draw one continuous line with the two sticks, like on an Etch A Sketch. The handheld sends it to my own cloud server, where Claude works out what you drew, colors it in as pixel art and gives it a silly title. About a minute later, the picture shows up on the handheld.
 
 <p align="center">
-<img src="images/device/01-start.jpg" width="620" alt="The Brick Pro on its start screen: the title STRETCH A SKETCH, a pixel-art banana, and PRESS A TO START. The stick rings glow blue and yellow and the front lights pink.">
+<img src="images/device/start.gif" width="480" alt="The Brick Pro on its start screen: the title STRETCH A SKETCH and a pixel-art banana, while the lights flash through a rainbow. A thumb presses A and a blank page opens.">
 </p>
 
 > [!NOTE]
@@ -20,7 +20,7 @@
 ## Why it's interesting
 
 1. **A game handheld that was never meant to draw.** The Brick Pro plays old games. It has no drawing app and no AI, and it can't run an AI model (1 GB of memory). We got into it over USB, measured every button ourselves and wrote the app from scratch.
-2. **The AI keeps *your* drawing.** Claude doesn't replace your wobbly line with its own picture. It traces your line where you drew it and colours it in, and the code checks that it really did.
+2. **The AI keeps *your* drawing.** Claude doesn't replace your wobbly line with its own picture. It traces your line where you drew it and colors it in, and the code checks that it really did.
 3. **It thinks before it draws.** First Claude looks at the sketch on its own and decides what it is ("a bow, not a butterfly"). Only then does it draw.
 4. **The whole handheld plays along.** The lights, sounds and music react to every moment of the game, and all of it is made in code, with no sound or image files.
 
@@ -28,16 +28,14 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><img src="images/device/02-drawing.jpg" height="230" alt="Drawing an apple with a black pen on a white page; the border and the front lights are red, the stick rings white"></td>
-<td align="center" width="25%"><img src="images/device/03-art.jpg" height="230" alt="The apple as pixel art titled CAPTAIN CRUNCHY APPLE, on a blue sky over green grass; the lights glow teal"></td>
-<td align="center" width="25%"><img src="images/device/04-art-and-sketch.jpg" height="230" alt="The same art opened from the gallery, with the original sketch kept small in the bottom-left corner"></td>
-<td align="center" width="25%"><img src="images/device/05-gallery.jpg" height="230" alt="The gallery: a grid of twelve pixel-art pictures, each with its title"></td>
+<td align="center" width="33%"><img src="images/device/draw.gif" width="260" alt="Two thumbs on the sticks draw an apple in one line; the border and front lights are red. Pressing A sends it, and the lights turn purple."></td>
+<td align="center" width="33%"><img src="images/device/finish.gif" width="260" alt="The apple sketch dissolves into pixel art titled CAPTAIN CRUNCHY APPLE while the lights sparkle, then turn teal"></td>
+<td align="center" width="33%"><img src="images/device/04-gallery.jpg" width="260" alt="The gallery: a grid of twelve pixel-art pictures, each with its title"></td>
 </tr>
 <tr>
 <td align="center"><b>1. Draw</b><br>Press A on the start screen. Pick a starting point, press A to put the pen down, then draw <i>one</i> line. You can't lift the pen.</td>
-<td align="center"><b>2. Send</b><br>Press A again. The artist takes about a minute, then your drawing dissolves into pixel art with a title.</td>
-<td align="center"><b>3. Keep</b><br>Every picture is saved with your original sketch in the corner. Press Y to get a fresh version of the same sketch.</td>
-<td align="center"><b>4. Look back</b><br>Press X for the gallery, which shows all your drawings, newest first.</td>
+<td align="center"><b>2. Send</b><br>Press A again. The artist takes about a minute, then your drawing dissolves into pixel art with a title. Press Y for a fresh version.</td>
+<td align="center"><b>3. Gallery</b><br>Press X to see all your drawings, newest first. Each one keeps your original sketch in the corner.</td>
 </tr>
 </table>
 
@@ -48,12 +46,12 @@ The border tells you where you are: **blue** while you choose where to start, **
 | Feature | What it does for you | Where you see it |
 | --- | --- | --- |
 | One-line drawing | Draw with either stick or the D-pad, at a smooth steady speed, diagonals included | the sketch page |
-| Pen colours | Eight colours. Switch while drawing, and Claude uses them as wishes: a part drawn in blue comes out blue | L1 / R1 · the colour strip at the bottom |
-| Claude as the artist | Works out what you drew, then colours it in as 64 × 48 pixel art and keeps your line | about a minute after you press A |
+| Pen colors | Eight colors. Switch while drawing, and Claude uses them as wishes: a part drawn in blue comes out blue | L1 / R1 · the color strip at the bottom |
+| Claude as the artist | Works out what you drew, then colors it in as 64 × 48 pixel art and keeps your line | about a minute after you press A |
 | Funny titles | Every picture gets a two-to-four-word name that says what it is, like "Captain Crunchy Apple" | the title card |
 | Send timeline | Three pixel tiles (SEND IT → ARTIST DRAWS → ART ARRIVES), plus a warning if the Wi-Fi is slow | the waiting screen |
 | The dissolve | Your sketch dissolves into the art cell by cell | when the art arrives · Y replays it in the gallery |
-| Draw it again | The same sketch, drawn fresh, often in a new colour scheme | Y on the art screen |
+| Draw it again | The same sketch, drawn fresh, often in a new color scheme | Y on the art screen |
 | Gallery | Every picture kept on the SD card with its sketch and title. Flip, open and delete | X |
 | Autosave | The drawing in progress saves itself every few seconds, so quitting loses nothing | automatic |
 | Lights | The stick rings, the front pair and the glow on the back follow the game | [The lights](#the-lights) |
@@ -68,7 +66,7 @@ The face buttons follow the Nintendo layout: **A** on the right, **B** at the bo
 | Screen | Sticks / D-pad | A | B | X | Y | L1 / R1 | START / MENU |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Start** | | start drawing | | gallery | | | menu |
-| **Drawing** | move the pen | pen down, then send | clear the page | gallery | | change pen colour | menu |
+| **Drawing** | move the pen | pen down, then send | clear the page | gallery | | change pen color | menu |
 | **Waiting** | | | cancel, back to the sketch | | | | menu |
 | **Your picture** | | new drawing | new drawing | gallery | draw it again | | menu |
 | **Gallery** | move the frame | open full size | back | delete (A confirms) | | turn the page | menu |
@@ -84,12 +82,12 @@ The Brick Pro has six LED zones: a ring around each stick, a pair on the front, 
 | Moment | Stick rings | Front pair | Back glow |
 | --- | --- | --- | --- |
 | **Start screen** | a rainbow chasing around all six lights, with a white strobe on the beat | | |
-| **Choosing a start point** | the pen colour | blue | dim pen colour |
-| **Drawing** | the pen colour (a white wink when you change it) | red | dim pen colour |
-| **Something went wrong** | the pen colour | blinking orange | dim pen colour |
+| **Choosing a start point** | the pen color | blue | dim pen color |
+| **Drawing** | the pen color (a white wink when you change it) | red | dim pen color |
+| **Something went wrong** | the pen color | blinking orange | dim pen color |
 | **Artist working** | purple, breathing | purple, taking turns left and right | purple, breathing |
-| **Art arrives** | sparkles while the art dissolves in, three blinks, then **the art's main colour** | same | the desk slowly fills with it |
-| **Gallery** | the colour of the picture you're on | same | same |
+| **Art arrives** | sparkles while the art dissolves in, three blinks, then **the art's main color** | same | the desk slowly fills with it |
+| **Gallery** | the color of the picture you're on | same | same |
 
 When the game closes, it puts your own light settings back. They're saved in `leds.txt` as soon as the game starts, so even after a crash the next launch restores them first.
 
@@ -97,14 +95,14 @@ When the game closes, it puts your own light settings back. They're saved in `le
 
 | | |
 | --- | --- |
-| Time to recognise the sketch | about **6 s** |
+| Time to recognize the sketch | about **6 s** |
 | Time per drawing, from pressing A to seeing the art | about **1 minute** (62–67 s in my end-to-end tests) |
 | Pixel art size | **64 × 48**, so each pixel is 16 × 16 on the 1024 × 768 screen and the picture fills it exactly |
 | Tries Claude gets to produce a valid picture | up to **3** |
-| Colour schemes | **8** (3 of them come up at random) |
-| Pen colours | **8** |
+| Color schemes | **8** (3 of them come up at random) |
+| Pen colors | **8** |
 | Light zones | **6** |
-| Sound and music files | **0**: all synthesised in code |
+| Sound and music files | **0**: all synthesized in code |
 | Libraries the handheld app needs | **0**: one 860 KB self-contained program |
 | A drawing on the way up | about 2,000 pen points → a few hundred → a few hundred bytes gzipped |
 | The art on the way down | about 3 KB of text → about 250 bytes gzipped |
@@ -115,7 +113,7 @@ When the game closes, it puts your own light settings back. They're saved in `le
 ```mermaid
 flowchart LR
     H["🎮 Brick Pro<br/>draw one line"] -- "pen points<br/>(gzipped, with a secret token)" --> S["☁️ Oracle node<br/>small Python server"]
-    S -- "1. what is it?" --> C1["Claude<br/>recognise (~6 s)"]
+    S -- "1. what is it?" --> C1["Claude<br/>recognize (~6 s)"]
     C1 -- "a bow, red,<br/>on a table" --> S
     S -- "2. draw it" --> C2["Claude<br/>pixel art + title"]
     C2 -- "64×48 grid<br/>of letters" --> S
@@ -128,50 +126,50 @@ The handheld does the drawing, lights, sound and display. The node does everythi
 
 Each drawing is **two separate calls** to Claude, made through Claude Code on the node.
 
-**Step 1: Recognise.** Claude sees only the sketch (a picture of your line) and answers one question: *what did the person most likely mean to draw?* It gives a best guess and two alternatives, the parts, **the real colours** of each part, and where the thing belongs (sky, grass, a table). This step was added late, and it made a big difference. Before it, Claude named the subject while drawing it, and a bow kept turning into a butterfly.
+**Step 1: Recognize.** Claude sees only the sketch (a picture of your line) and answers one question: *what did the person most likely mean to draw?* It gives a best guess and two alternatives, the parts, **the real colors** of each part, and where the thing belongs (sky, grass, a table). This step was added late, and it made a big difference. Before it, Claude named the subject while drawing it, and a bow kept turning into a butterfly.
 
 **Step 2: Draw.** Claude gets the sketch again, plus:
-- **what step 1 found**, so it draws *that* and colours each part its real colour (a banana is never purple),
+- **what step 1 found**, so it draws *that* and colors each part its real color (a banana is never purple),
 - **a map of your line**: a 64 × 48 grid where `#` marks every cell your line passes through,
-- **your pen colours**, which beat real colours, so a blue apple stays blue,
-- **a colour scheme** for the mood: classic arcade, synthwave or pastel at random. The others (gothic, mono, Game Boy green, sepia and toxic) can be picked by name.
+- **your pen colors**, which beat real colors, so a blue apple stays blue,
+- **a color scheme** for the mood: classic arcade, synthwave or pastel at random. The others (gothic, mono, Game Boy green, sepia and toxic) can be picked by name.
 
 The rules it must follow:
 - **Trace it.** Keep every `#` cell as the outline, in the same place and size. Don't redraw, move or resize anything.
 - **Add nothing.** No stem, leaves, face or legs that you didn't draw. It may add a background (sky, ground, stars) as long as it stays away from your line.
-- **Colour follows the drawing.** Every band between two lines gets its own colour and curves with the lines, like a rainbow. Shading goes with the shape.
+- **Color follows the drawing.** Every band between two lines gets its own color and curves with the lines, like a rainbow. Shading goes with the shape.
 - **A title that names the thing:** "Captain Crunchy Apple", never one that could be anything.
-- **Reply with only a JSON object:** a title, the subject, the outline and background colour, and 48 rows of 64 letters (one letter per pixel).
+- **Reply with only a JSON object:** a title, the subject, the outline and background color, and 48 rows of 64 letters (one letter per pixel).
 
-**Then the code checks it.** The grid must be exactly 64 × 48 and use only the scheme's colours. At least 60 % of your line must be covered by the outline, and only a few outline cells may stray from your line (no added parts). Small counting slips are repaired automatically. Anything else goes back to Claude with a list of what was wrong, up to three tries.
+**Then the code checks it.** The grid must be exactly 64 × 48 and use only the scheme's colors. At least 60 % of your line must be covered by the outline, and only a few outline cells may stray from your line (no added parts). Small counting slips are repaired automatically. Anything else goes back to Claude with a list of what was wrong, up to three tries.
 
 Finally, the title is made capitals-only so the handheld's own pixel font can draw it.
 
 <details>
-<summary><b>The exact prompts</b> (from <a href="src/artist.py"><code>src/artist.py</code></a>)</summary>
+<summary><b>The prompts</b> (from <a href="src/artist.py"><code>src/artist.py</code></a>, spelled in American English here)</summary>
 
-**Step 1, recognise:**
+**Step 1, recognize:**
 
 > Read the image at {path}. It is a rough line drawing that a person made with a joystick, so the lines wobble and overshoot, and there may be scribbles where the pen stopped. Ignore the wobble and the scribbles and look at the whole outline: its overall shape, and how its parts sit together. What did the person most likely mean to draw? Think of the things people commonly draw: objects, clothes and accessories, animals, food, plants, buildings, vehicles, faces, symbols such as a heart, star, bow or cloud. Prefer the simplest everyday thing that fits the whole outline over an unusual or complicated scene.
 >
-> Also say what colour each main part of that thing really is in real life (a banana is yellow with brown tips, a ribbon bow is usually red or pink, a tree has a brown trunk and green leaves, a cat can be white, orange or grey, an apple red or green), and what natural surroundings it belongs in (sky, grass, water, a table, none).
+> Also say what color each main part of that thing really is in real life (a banana is yellow with brown tips, a ribbon bow is usually red or pink, a tree has a brown trunk and green leaves, a cat can be white, orange or gray, an apple red or green), and what natural surroundings it belongs in (sky, grass, water, a table, none).
 >
-> Reply with ONLY a JSON object: {"best": "<two or three words>", "alternatives": ["<second guess>", "<third guess>"], "parts": "<what the main parts of the drawing are>", "colours": "<the real colour of each main part>", "setting": "<where it belongs>"}
+> Reply with ONLY a JSON object: {"best": "<two or three words>", "alternatives": ["<second guess>", "<third guess>"], "parts": "<what the main parts of the drawing are>", "colors": "<the real color of each main part>", "setting": "<where it belongs>"}
 
 **Step 2, draw** (the main prompt):
 
 > Read the image at {path}. It is a rough single-line sketch drawn with a joystick on a toy-like gray screen, so it may be only a few simple lines.
 >
-> *[what step 1 found, and the pen colours]*
+> *[what step 1 found, and the pen colors]*
 >
-> Then colour it in as detailed 90s video-game pixel art on a grid that is exactly 64 columns wide and 48 rows tall. Colour the subject the way that thing really looks: a banana is yellow, an apple red or green, a tree has a brown trunk and green leaves, the sky is blue, grass is green, fire is orange and yellow. Use the palette colours closest to the real ones. The colour scheme sets the mood, but the subject's real-world colours come first, so a banana is never green or purple.
+> Then color it in as detailed 90s video-game pixel art on a grid that is exactly 64 columns wide and 48 rows tall. Color the subject the way that thing really looks: a banana is yellow, an apple red or green, a tree has a brown trunk and green leaves, the sky is blue, grass is green, fire is orange and yellow. Use the palette colors closest to the real ones. The color scheme sets the mood, but the subject's real-world colors come first, so a banana is never green or purple.
 >
 > *[the tracing rules and the map of your line]*
 >
-> Colour scheme: "{scheme}" ({description}). Let it set the whole mood of the picture.
+> Color scheme: "{scheme}" ({description}). Let it set the whole mood of the picture.
 >
 > Art direction:
-> - Use plenty of colour: the subject itself should use at least five different palette colours (fewer only if the scheme has fewer), with its main parts in clearly different hues, not one colour in several shades.
+> - Use plenty of color: the subject itself should use at least five different palette colors (fewer only if the scheme has fewer), with its main parts in clearly different hues, not one color in several shades.
 > - Give each filled area two or three shading tones from the scheme.
 > - Choose the background color yourself, any color in the palette (not always black), one that makes the subject stand out. Fill the whole background with it.
 > - Give the picture a fun title, two to four words, playful and a little silly, like the name of a video game level or a pet. The title must say what the picture is: always include the name of the thing (for example "Sir Banana the Bold", "Captain Crunchy Apple", "Bow Bonanza", "Kitty Cat Crown"), never a title that could belong to anything. Plain letters and spaces only.
@@ -181,16 +179,16 @@ Finally, the title is made capitals-only so the handheld's own pixel font can dr
 **The tracing rules** (inserted above, with the map of your line):
 
 > - Trace it. Keep every # cell as part of the outline, in the same position and size. Do not redraw, move, resize or re-compose what was drawn, and do not replace it with your own idea of the subject.
-> - Do not add any part to the subject that the sketch lacks: no stem, leaves, legs, face, arms, hat or anything else. Only colour in and shade what the lines show, filling the areas they enclose.
+> - Do not add any part to the subject that the sketch lacks: no stem, leaves, legs, face, arms, hat or anything else. Only color in and shade what the lines show, filling the areas they enclose.
 > - You may add a background behind and around it (sky, ground, stars, a pattern) away from the lines. Background details have no outline, and must not touch the subject or look like part of it.
-> - Recognise what the lines show and give each part of it its natural colour. Tracing the lines means keeping their shape, not leaving the subject without its real colours.
+> - Recognize what the lines show and give each part of it its natural color. Tracing the lines means keeping their shape, not leaving the subject without its real colors.
 > - Pick one outline code and use it only on the # cells.
-> - Colour must follow the drawing. Where lines run side by side (the bands of a rainbow, stripes, rays, layers, waves), the gap between each pair of neighbouring lines is its own band: give every band a different colour […]
+> - Color must follow the drawing. Where lines run side by side (the bands of a rainbow, stripes, rays, layers, waves), the gap between each pair of neighboring lines is its own band: give every band a different color […]
 > - Inside a shape, put the shading in the direction of the shape's lines: a light tone on the side toward the light, a darker tone on the other side, and one highlight, never random patches.
 
-**The pen colours** (when you used them):
+**The pen colors** (when you used them):
 
-> The player drew with coloured pens, and these colours are their wishes: {pens}. Black lines carry no wish. Colour the part each coloured line draws (the area it outlines or encloses) with the palette colour closest to that pen colour, even where real life would differ […]
+> The player drew with colored pens, and these colors are their wishes: {pens}. Black lines carry no wish. Color the part each colored line draws (the area it outlines or encloses) with the palette color closest to that pen color, even where real life would differ […]
 
 </details>
 
@@ -262,9 +260,9 @@ The LEDs are controlled through files in `/sys/class/led_anim/`. We lit each zon
 | --- | --- |
 | `l`, `r` | the rings around the left and right sticks |
 | `f1`, `f2` | the pair on the front, under the screen |
-| `m`, `rear` | the back. They cast a coloured glow on the desk |
+| `m`, `rear` | the back. They cast a colored glow on the desk |
 
-Each zone takes a colour (`RRGGBB`), an effect (off, fade, breathe, steady, blink) and a brightness. The game sets every zone to *steady* and makes its own fades, blinks and rainbows by changing the colour about 25 times a second. It only writes values that actually changed.
+Each zone takes a color (`RRGGBB`), an effect (off, fade, breathe, steady, blink) and a brightness. The game sets every zone to *steady* and makes its own fades, blinks and rainbows by changing the color about 25 times a second. It only writes values that actually changed.
 
 ### Sound and music
 
@@ -280,20 +278,19 @@ There are no sound files. `device/src/synth.h` makes every sound from scratch, o
 | --- | --- |
 | **Early October** | The idea: an Etch A Sketch on a game handheld, with AI as the artist. [PLAN.md](PLAN.md) is the original plan. |
 | **October 21** | The node side: the pixel-grid checker, Claude as the artist with retries, and tests. |
-| **October 22–25** | The server, a laptop simulator, the 64 × 48 grid, eight colour schemes, and tracing the player's line. |
+| **October 22–25** | The server, a laptop simulator, the 64 × 48 grid, eight color schemes, and tracing the player's line. |
 | **October 28** | Got into the handheld over USB. The hello-world banana, then the full loop: draw → node → art, on the real device. |
 | **November** | The gallery, autosave, the dissolve, titles and weak-Wi-Fi fixes. The node vanished and was rebuilt (November 18). |
-| **Early December** | Button Test and the real button map, the start screen, menu, sound and music, the send timeline, the recognition step, pen colours and the lights. |
+| **Early December** | Button Test and the real button map, the start screen, menu, sound and music, the send timeline, the recognition step, pen colors and the lights. |
 
-<details>
-<summary><b>Early versions</b></summary>
+### Early versions
 
 **The first loop on the device (October 28).** The purple border meant the sketch was on its way to the node.
 
 <table>
 <tr>
-<td align="center"><img src="images/device/apple-drawing.png" width="300" alt="The Brick Pro showing a hand-drawn apple on a white sketch pad"></td>
-<td align="center"><img src="images/device/apple-pixel-art.png" width="300" alt="The same Brick Pro showing the apple as pink pixel art on a night-sky background"></td>
+<td align="center"><img src="images/device/apple-drawing.png" width="260" alt="The Brick Pro showing a hand-drawn apple on a white sketch pad"></td>
+<td align="center"><img src="images/device/apple-pixel-art.png" width="260" alt="The same Brick Pro showing the apple as pink pixel art on a night-sky background"></td>
 </tr>
 </table>
 
@@ -307,14 +304,12 @@ There are no sound files. `device/src/synth.h` makes every sound from scratch, o
 <tr><td align="center"><sub>toxic scheme</sub></td><td align="center"><sub>gothic scheme</sub></td></tr>
 </table>
 
-**Colour schemes on test sketches.** The sketches were made by a script to look like joystick lines.
+**Color schemes on test sketches.** The sketches were made by a script to look like joystick lines.
 
 <table>
 <tr><td align="center"><img src="images/results/flower-sketch.png" width="150" alt="flower sketch"></td><td align="center"><img src="images/results/flower-sketch.png" width="150" alt="flower sketch"></td><td align="center"><img src="images/results/house-sketch.png" width="150" alt="house sketch"></td><td align="center"><img src="images/results/fish-sketch.png" width="150" alt="fish sketch"></td><td align="center"><img src="images/results/star-sketch.png" width="150" alt="star sketch"></td></tr>
 <tr><td align="center"><img src="images/results/flower-gothic-art.png" width="150" alt="flower as pixel art in the gothic scheme"><br><sub>gothic</sub></td><td align="center"><img src="images/results/flower-pastel-art.png" width="150" alt="flower as pixel art in the pastel scheme"><br><sub>pastel</sub></td><td align="center"><img src="images/results/house-synthwave-art.png" width="150" alt="house as pixel art in the synthwave scheme"><br><sub>synthwave</sub></td><td align="center"><img src="images/results/fish-mono-art.png" width="150" alt="fish as pixel art in the mono scheme"><br><sub>mono</sub></td><td align="center"><img src="images/results/star-gameboy-art.png" width="150" alt="star as pixel art in the gameboy scheme"><br><sub>gameboy</sub></td></tr>
 </table>
-
-</details>
 
 ## What you need
 
