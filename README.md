@@ -5,7 +5,7 @@
 **Stretch a Sketch** is a drawing game for the **TrimUI Brick Pro**, a small retro game handheld. You draw one continuous line with the two sticks, like on an Etch A Sketch. The handheld sends it to my own cloud server, where Claude works out what you drew, colors it in as pixel art and gives it a silly title. About a minute later, the picture shows up on the handheld.
 
 <p align="center">
-<img src="images/device/start.gif" width="360" alt="The Brick Pro on its start screen: the title STRETCH A SKETCH and a pixel-art banana, while the lights flash through a rainbow. A thumb presses A and a blank page opens.">
+<img src="images/device/1-start.gif" width="360" height="480" alt="The Brick Pro on its start screen: the title STRETCH A SKETCH and a pixel-art banana, while the lights flash through a rainbow. A thumb presses A and a blank page opens.">
 </p>
 
 > [!NOTE]
@@ -28,12 +28,12 @@
 
 <table>
 <tr>
-<td align="center" width="50%"><img src="images/device/start.gif" width="300" alt="The start screen with rainbow lights; A is pressed and a blank page opens with a blue pointer"><br><b>1. Start</b><br>Press A on the start screen. Move the pointer with a stick to pick where your line begins.</td>
-<td align="center" width="50%"><img src="images/device/draw.gif" width="300" alt="Two thumbs on the sticks draw an apple in one line; the border and front lights are red. Pressing A sends it, and the lights turn purple."><br><b>2. Draw</b><br>Press A to put the pen down and draw <i>one</i> line. You can't lift the pen. L1 / R1 change the pen color. Press A to send.</td>
+<td align="center" valign="top" width="50%"><img src="images/device/1-start.gif" width="300" height="400" alt="The start screen with rainbow lights; A is pressed and a blank page opens with a blue pointer"><br><b>1. Start</b><br>Press A on the start screen. Move the pointer with a stick to pick where your line begins.</td>
+<td align="center" valign="top" width="50%"><img src="images/device/2-draw.gif" width="300" height="400" alt="Two thumbs on the sticks draw an apple in one line; the border and front lights are red. Pressing A sends it, and the lights turn purple."><br><b>2. Draw</b><br>Press A to put the pen down and draw <i>one</i> line. You can't lift the pen. L1 / R1 change the pen color. Press A to send.</td>
 </tr>
 <tr>
-<td align="center" width="50%"><img src="images/device/finish.gif" width="300" alt="The apple sketch dissolves into pixel art titled CAPTAIN CRUNCHY APPLE while the lights sparkle, then turn teal"><br><b>3. Send</b><br>The artist takes about a minute, then your drawing dissolves into pixel art with a title. Press Y for a fresh version.</td>
-<td align="center" width="50%"><img src="images/device/gallery.jpg" width="300" alt="The gallery: a grid of twelve pixel-art pictures, each with its title; the lights glow teal"><br><b>4. Gallery</b><br>Press X to see all your drawings, newest first. Each one keeps your original sketch in the corner.</td>
+<td align="center" valign="top" width="50%"><img src="images/device/3-send.gif" width="300" height="400" alt="The apple sketch dissolves into pixel art titled CAPTAIN CRUNCHY APPLE while the lights sparkle, then turn teal"><br><b>3. Send</b><br>The artist takes about a minute, then your drawing dissolves into pixel art with a title. Press Y for a fresh version.</td>
+<td align="center" valign="top" width="50%"><img src="images/device/4-gallery.jpg" width="300" height="400" alt="The gallery: a grid of twelve pixel-art pictures, each with its title; the lights glow teal"><br><b>4. Gallery</b><br>Press X to see all your drawings, newest first. Each one keeps your original sketch in the corner.</td>
 </tr>
 </table>
 
