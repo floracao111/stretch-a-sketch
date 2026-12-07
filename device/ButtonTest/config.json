@@ -1,0 +1,7 @@
+{
+"label":"Button Test",
+"icon":"icon.png",
+"iconsel":"icon.png",
+"launch":"launch.sh",
+"description":"Press each button when asked, to check which numbers this handheld sends."
+}

@@ -11,7 +11,7 @@ HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
 
 from server import make_server  # noqa: E402
-from sketch import CANVAS_H, CANVAS_W, clean_points, ink_cells, points_to_png  # noqa: E402
+from sketch import CANVAS_H, CANVAS_W, clean_colors, clean_points, describe_pens, ink_cells, points_to_png  # noqa: E402
 from pixelgrid import GRID_H, GRID_W, SCHEMES  # noqa: E402
 
 with open(os.path.join(HERE, "fixtures", "banana-reply.json")) as f:
@@ -51,6 +51,32 @@ class SketchTests(unittest.TestCase):
     def test_too_many_points(self):
         with self.assertRaises(ValueError):
             clean_points([[0.5, 0.5]] * 5001)
+
+
+class PenColourTests(unittest.TestCase):
+    def test_no_colours_means_plain_black(self):
+        self.assertIsNone(clean_colors(None, 10))
+        self.assertIsNone(clean_colors([], 10))
+        self.assertIsNone(describe_pens([(0, 0), (1, 1)], None))
+
+    def test_colours_are_checked(self):
+        self.assertEqual(clean_colors([[0, "2B2B2B"], [3, "E8303F"]], 5), [(0, (43, 43, 43)), (3, (232, 48, 63))])
+        self.assertEqual(clean_colors([[2, "e8303f"]], 5)[0], (0, (43, 43, 43)))      # black until the first change
+        for bad in ([[0, "red"]], [[9, "E8303F"]], [[2, "E8303F"], [1, "1F7BFF"]], [[True, "E8303F"]], "E8303F", [[0]]):
+            with self.assertRaises(ValueError):
+                clean_colors(bad, 5)
+
+    def test_the_artist_hears_which_part_is_which_colour(self):
+        points = [(0.1, 0.1), (0.3, 0.1), (0.3, 0.9), (0.9, 0.9)]
+        text = describe_pens(points, [(0, (43, 43, 43)), (2, (232, 48, 63))])
+        self.assertIn("red", text)
+        self.assertIn("black", text)
+        self.assertIsNone(describe_pens(points, [(0, (43, 43, 43))]))
+
+    def test_the_sketch_is_drawn_in_its_colours(self):
+        import zlib
+        png = points_to_png([(0.0, 0.5), (1.0, 0.5)], colors=[(0, (232, 48, 63))])
+        self.assertIn(bytes((232, 48, 63)), zlib.decompress(png[png.index(b"IDAT") + 4:]))
 
 
 class InkTests(unittest.TestCase):
@@ -107,6 +133,74 @@ class ServerTests(unittest.TestCase):
         status, png = self.call("GET", f"/api/jobs/{job['id']}/sketch.png")
         self.assertEqual(status, 200)
 
+    def test_coloured_pens_reach_the_artist(self):
+        self.start()
+        CALLS.clear()
+        status, raw = self.call("POST", "/api/draw", {"points": LINE, "colors": [[0, "2B2B2B"], [50, "1F7BFF"]]})
+        self.assertEqual(status, 202)
+        self.wait_for(json.loads(raw)["id"])
+        self.assertIn("blue", CALLS[-1]["pens"])
+        status, _ = self.call("POST", "/api/draw", {"points": LINE, "colors": [[500, "1F7BFF"]]})
+        self.assertEqual(status, 400)
+
+    def test_a_plain_drawing_sends_the_artist_no_pens(self):
+        self.start()
+        CALLS.clear()
+        _, raw = self.call("POST", "/api/draw", {"points": LINE})
+        self.wait_for(json.loads(raw)["id"])
+        self.assertNotIn("pens", CALLS[-1])
+
+    def test_a_retry_with_the_same_request_id_gets_the_same_job(self):
+        self.start()
+        CALLS.clear()
+        headers = {"X-Request-Id": "handheld-1700000000-42"}
+        _, first = self.call("POST", "/api/draw", {"points": LINE}, headers=headers)
+        status, again = self.call("POST", "/api/draw", {"points": LINE}, headers=headers)
+        self.assertEqual(status, 202)
+        self.assertEqual(json.loads(first)["id"], json.loads(again)["id"])
+        self.wait_for(json.loads(first)["id"])
+        self.assertEqual(len(CALLS), 1)
+        _, other = self.call("POST", "/api/draw", {"points": LINE}, headers={"X-Request-Id": "handheld-1700000001-42"})
+        self.assertNotEqual(json.loads(first)["id"], json.loads(other)["id"])
+
+    def test_a_gzipped_upload_is_accepted_and_a_bad_one_is_refused(self):
+        import gzip
+        self.start()
+        packed = gzip.compress(json.dumps({"points": LINE}).encode())
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        conn.request("POST", "/api/draw", body=packed, headers={"Content-Encoding": "gzip"})
+        res = conn.getresponse(); res.read()
+        self.assertEqual(res.status, 202)
+        conn.request("POST", "/api/draw", body=b"this is not gzip", headers={"Content-Encoding": "gzip"})
+        res = conn.getresponse(); res.read()
+        self.assertEqual(res.status, 400)
+        bomb = gzip.compress(b" " * 2_000_000)
+        conn.request("POST", "/api/draw", body=bomb, headers={"Content-Encoding": "gzip"})
+        res = conn.getresponse(); res.read()
+        self.assertEqual(res.status, 413)
+        conn.close()
+
+    def test_the_art_can_be_fetched_gzipped(self):
+        import gzip
+        self.start()
+        _, raw = self.call("POST", "/api/draw", {"points": LINE})
+        job = self.wait_for(json.loads(raw)["id"])
+        _, plain = self.call("GET", f"/api/jobs/{job['id']}/grid.txt")
+        status, packed = self.call("GET", f"/api/jobs/{job['id']}/grid.txt.gz")
+        self.assertEqual(status, 200)
+        self.assertEqual(gzip.decompress(packed), plain)
+        self.assertLess(len(packed), len(plain) // 3)
+
+    def test_wait_holds_a_status_request_until_the_job_is_done(self):
+        self.start()
+        _, raw = self.call("POST", "/api/draw", {"points": LINE})
+        started = time.time()
+        status, body = self.call("GET", f"/api/jobs/{json.loads(raw)['id']}?wait=10")
+        self.assertEqual(json.loads(body)["status"], "done")
+        self.assertLess(time.time() - started, 5)
+        status, body = self.call("GET", f"/api/jobs/{json.loads(raw)['id']}?wait=abc")
+        self.assertEqual(status, 200)
+
     def test_the_handheld_gets_the_art_as_plain_text(self):
         self.start()
         _, raw = self.call("POST", "/api/draw", {"points": LINE})
@@ -116,6 +210,8 @@ class ServerTests(unittest.TestCase):
         lines = text.decode().splitlines()
         rows = [l[2:] for l in lines if l.startswith("R ")]
         self.assertEqual(rows, BANANA["rows"])
+        self.assertIn("T FAKE BANANA", lines)
+        self.assertEqual(job["title"], "FAKE BANANA")
         palette = {l.split()[1]: l.split()[2] for l in lines if l.startswith("P ")}
         self.assertTrue(set("".join(rows)) <= set(palette))
         self.assertTrue(all(len(v) == 6 for v in palette.values()))

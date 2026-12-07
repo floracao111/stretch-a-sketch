@@ -2,6 +2,9 @@
 
 *Draw a rough line. The AI stretches it into 90s pixel art.*
 
+> [!NOTE]
+> This is the original plan from October, kept as it was written. For what was actually built, see the [README](README.md).
+
 PSAM 5600 B, Fall 2026. Device: TrimUI Brick Pro. Co-author: Claude Sonnet 5.5 (via Claude Code).
 
 ## Idea
